@@ -2,10 +2,13 @@
 abstract class BaseAccount {
   id: number;
   moneyCount: number;
+  items: AccountItem[] = [];
   constructor(id: number, money = 0) {
     this.id = id;
     this.moneyCount = money;
   }
+
+
 }
 
 class CashAccount extends BaseAccount {
@@ -31,6 +34,8 @@ class debtAccount extends BaseAccount {
     super(id, money)
   }
 }
+
+export type Account = debtAccount | CashAccount | FinancialAccount;
 
 class AccountItem {
   name: string
